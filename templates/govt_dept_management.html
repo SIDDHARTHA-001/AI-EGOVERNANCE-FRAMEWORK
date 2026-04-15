@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Department Management{% endblock %}
+{% block content %}
+<div class="container-fluid" style="margin-top: 20px; padding: 0 30px;">
+    <div style="margin-bottom: 25px;">
+        <a href="{{ url_for('govt_dashboard') }}" class="btn btn-sm btn-outline-secondary mb-3"><i
+                class="fas fa-arrow-left"></i> Dashboard</a>
+        <h2><i class="fas fa-tasks"></i> Department Management</h2>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="block-card">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Department Name</th>
+                                <th>Head of Dept</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for dept in departments %}
+                            <tr>
+                                <td>
+                                    <h5 class="mb-0">{{ dept.name }}</h5>
+                                    <small class="text-muted">Est: {{ dept.profile.established }}</small>
+                                </td>
+                                <td>{{ dept.profile.head }}</td>
+                                <td>{{ dept.profile.contact }}</td>
+                                <td>
+                                    {% if dept.is_verified %}
+                                    <span class="badge badge-success"><i class="fas fa-check-circle"></i> Active</span>
+                                    {% else %}
+                                    <span class="badge badge-warning"><i class="fas fa-exclamation-circle"></i>
+                                        Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('admin_toggle', dept_name=dept.name) }}"
+                                        class="btn btn-sm btn-{{ 'danger' if dept.is_verified else 'success' }}">
+                                        {{ 'Revoke' if dept.is_verified else 'Approve' }}
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-info"><i class="fas fa-edit"></i>
+                                        Edit</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

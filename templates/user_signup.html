@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% block title %}User Signup{% endblock %}
+{% block content %}
+<div class="login-form" style="max-width: 800px;">
+    <div class="block-card">
+        <h2><i class="fas fa-user-plus"></i> Citizen Registration</h2>
+        <p style="color:#666;margin-bottom:20px;">Create your comprehensive E-Governance account</p>
+        <form method="POST">
+            <!-- Account Credentials -->
+            <h3 style="color:#0f3460;margin-bottom:15px;font-size:1.1rem;"><i class="fas fa-key"></i> Account
+                Credentials</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Username *</label>
+                    <input type="text" name="username" required placeholder="Choose a unique username">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password *</label>
+                    <input type="password" name="password" required placeholder="Create a strong password">
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <h3 style="color:#0f3460;margin:20px 0 15px 0;font-size:1.1rem;"><i class="fas fa-id-card"></i> Personal
+                Information</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-user-circle"></i> Full Name *</label>
+                    <input type="text" name="full_name" required placeholder="As per official documents">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Date of Birth *</label>
+                    <input type="date" name="dob" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-venus-mars"></i> Gender *</label>
+                    <select name="gender" required>
+                        <option value="">-- Select Gender --</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-flag"></i> Nationality *</label>
+                    <input type="text" name="nationality" required placeholder="e.g., Indian" value="Indian">
+                </div>
+            </div>
+
+            <!-- Identity Documents -->
+            <h3 style="color:#0f3460;margin:20px 0 15px 0;font-size:1.1rem;"><i class="fas fa-fingerprint"></i> Identity
+                Documents</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-id-badge"></i> Aadhaar Number *</label>
+                    <input type="text" name="aadhaar" required placeholder="12-digit Aadhaar number" pattern="\d{12}"
+                        maxlength="12">
+                    <small style="color:#999;">12 digits only</small>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-credit-card"></i> PAN Number *</label>
+                    <input type="text" name="pan" required placeholder="PAN number" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+                        maxlength="10" style="text-transform:uppercase;">
+                    <small style="color:#999;">Format: ABCDE1234F</small>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <h3 style="color:#0f3460;margin:20px 0 15px 0;font-size:1.1rem;"><i class="fas fa-phone-alt"></i> Contact
+                Information</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email Address *</label>
+                    <input type="email" name="email" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope-open"></i> Alternate Email</label>
+                    <input type="email" name="alternate_email" placeholder="Optional alternate email">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-mobile-alt"></i> Phone Number *</label>
+                    <input type="tel" name="phone" required placeholder="+91 XXXXX XXXXX" pattern="[0-9]{10}">
+                    <small style="color:#999;">10 digits without country code</small>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> Occupation *</label>
+                    <input type="text" name="occupation" required placeholder="e.g., Software Engineer">
+                </div>
+            </div>
+
+            <!-- Address Information -->
+            <h3 style="color:#0f3460;margin:20px 0 15px 0;font-size:1.1rem;"><i class="fas fa-map-marker-alt"></i>
+                Address Information</h3>
+            <div class="form-group">
+                <label><i class="fas fa-home"></i> Address Line 1 *</label>
+                <input type="text" name="address_line1" required placeholder="House/Flat No., Street Name">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-building"></i> Address Line 2</label>
+                <input type="text" name="address_line2" placeholder="Landmark, Area (Optional)">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-city"></i> City *</label>
+                    <input type="text" name="city" required placeholder="Your city">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-map"></i> State *</label>
+                    <select name="state" required>
+                        <option value="">-- Select State --</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Delhi">Delhi</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-map-pin"></i> PIN Code *</label>
+                <input type="text" name="pincode" required placeholder="6-digit PIN code" pattern="\d{6}" maxlength="6">
+                <small style="color:#999;">6 digits only</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:25px;"><i
+                    class="fas fa-paper-plane"></i> Register & Send OTP</button>
+        </form>
+        <p style="text-align:center;margin-top:15px;font-size:0.9rem;">
+            Already have an account? <a href="{{ url_for('user_login') }}" style="color:#e94560;">Login here</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .login-form {
+            max-width: 100% !important;
+        }
+    }
+
+    h3 i {
+        margin-right: 8px;
+    }
+
+    small {
+        display: block;
+        margin-top: 4px;
+        font-size: 0.85rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="password"],
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 0.95rem;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    input[type="date"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+        outline: none;
+        border-color: #e94560;
+    }
+</style>
+{% endblock %}

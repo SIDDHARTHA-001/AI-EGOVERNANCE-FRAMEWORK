@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block title %}My Complaints{% endblock %}
+{% block content %}
+<div class="container" style="margin-top: 30px;">
+    <div class="block-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2><i class="fas fa-history"></i> My Complaints</h2>
+            <a href="{{ url_for('user_submit_complaint') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> New Complaint
+            </a>
+        </div>
+
+        {% if complaints %}
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Department</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for comp in complaints %}
+                    <tr>
+                        <td><strong>{{ comp.complaint_id }}</strong></td>
+                        <td>{{ comp.title }}</td>
+                        <td><span class="badge badge-info">{{ comp.department }}</span></td>
+                        <td>{{ comp.created_at }}</td>
+                        <td>
+                            <span
+                                class="badge badge-{{ 'success' if comp.status == 'Resolved' else 'warning' if comp.status == 'Pending' else 'primary' }}">
+                                {{ comp.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('user_complaint_detail', complaint_id=comp.complaint_id) }}"
+                                class="btn btn-sm btn-outline-primary">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 40px; color: #666;">
+            <i class="fas fa-inbox fa-3x" style="margin-bottom: 15px; color: #ddd;"></i>
+            <p>No complaints submitted yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .badge-info {
+        background: #e3f2fd;
+        color: #0d47a1;
+    }
+
+    .badge-success {
+        background: #e8f5e9;
+        color: #1b5e20;
+    }
+
+    .badge-warning {
+        background: #fff3e0;
+        color: #e65100;
+    }
+
+    .badge-primary {
+        background: #e8eaf6;
+        color: #283593;
+    }
+
+    .table th {
+        background: #f8f9fa;
+        color: #495057;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+</style>
+{% endblock %}

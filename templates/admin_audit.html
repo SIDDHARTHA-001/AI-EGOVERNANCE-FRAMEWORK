@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Audit Logs{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-clipboard-list"></i> Audit Logs</h1>
+    <p>Complete record of all encrypted file transfers and system activities</p>
+</div>
+
+<div class="block-card">
+    <h3><i class="fas fa-history"></i> Activity Log</h3>
+    {% if logs %}
+    <div class="table-container">
+        <table class="hover">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Action</th>
+                    <th>User</th>
+                    <th>Department</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.timestamp }}</td>
+                    <td><span class="badge badge-info">{{ log.action }}</span></td>
+                    <td>{{ log.user }}</td>
+                    <td>{{ log.department }}</td>
+                    <td>{{ log.details }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <p>No audit logs recorded yet.</p>
+    </div>
+    {% endif %}
+</div>
+
+<div style="margin-top:20px;">
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to
+        Dashboard</a>
+</div>
+{% endblock %}

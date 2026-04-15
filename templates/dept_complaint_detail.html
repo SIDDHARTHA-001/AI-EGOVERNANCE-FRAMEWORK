@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Manage Complaint{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 1000px; margin-top: 30px;">
+    <div class="block-card">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px;">
+            <h2><i class="fas fa-tasks"></i> Manage Complaint</h2>
+            <span class="badge badge-secondary">{{ complaint.status }}</span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-7">
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h5 style="color: #0f3460;">{{ complaint.title }}</h5>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">
+                        By: <strong>{{ complaint.user }}</strong> | ID: <strong>{{ complaint.complaint_id }}</strong> |
+                        Date: {{ complaint.created_at }}
+                    </p>
+                    <hr>
+                    <p><strong>Description:</strong></p>
+                    <p>{{ complaint.description }}</p>
+
+                    {% if complaint.file_path %}
+                    <div style="margin-top: 15px;">
+                        <a href="{{ url_for('decrypt_file', filename=complaint.file_path) }}" target="_blank"
+                            class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-paperclip"></i> View Evidence
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if complaint.xai_suggestions %}
+                <div
+                    style="background: #e0f2f1; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #00695c;">
+                    <h6 style="color: #00695c; margin-bottom: 8px;"><i class="fas fa-robot"></i> AI Suggestions (Visible
+                        to User):</h6>
+                    <p style="font-size: 0.9rem; margin-bottom: 0;">{{ complaint.xai_suggestions }}</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-5">
+                <div class="card"
+                    style="border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 20px;">
+                    <h5 style="margin-bottom: 15px; color: #0f3460;"><i class="fas fa-edit"></i> Update Status</h5>
+                    <form
+                        action="{{ url_for('dept_update_complaint', dept_name=dept_name, complaint_id=complaint.complaint_id) }}"
+                        method="POST">
+                        <div class="form-group">
+                            <label>Change Status</label>
+                            <select name="status" class="form-control"
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px;">
+                                <option value="Pending" {% if complaint.status=='Pending' %}selected{% endif %}>Pending
+                                </option>
+                                <option value="Open" {% if complaint.status=='Open' %}selected{% endif %}>Open -
+                                    Investigation Started</option>
+                                <option value="In Progress" {% if complaint.status=='In Progress' %}selected{% endif %}>
+                                    In Progress</option>
+                                <option value="Resolved" {% if complaint.status=='Resolved' %}selected{% endif %}>
+                                    Resolved</option>
+                                <option value="Rejected" {% if complaint.status=='Rejected' %}selected{% endif %}>
+                                    Rejected</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Resolution/Action Note</label>
+                            <textarea name="resolution_note" rows="3" class="form-control"
+                                style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"
+                                placeholder="Describe action taken..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">
+                            <i class="fas fa-save"></i> Update Status
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card"
+                    style="border: 1px solid #eee; border-radius: 8px; padding: 15px; background: #fff3e0;">
+                    <h5 style="margin-bottom: 10px; color: #e65100;"><i class="fas fa-share"></i> Escalate</h5>
+                    <p style="font-size: 0.9rem;">Forward to Government Monitoring if this requires higher authority
+                        intervention.</p>
+                    <form
+                        action="{{ url_for('dept_forward_complaint', dept_name=dept_name, complaint_id=complaint.complaint_id) }}"
+                        method="POST">
+                        <button type="submit" class="btn btn-warning btn-block" {% if complaint.forwarded_to_govt
+                            %}disabled{% endif %}>
+                            <i class="fas fa-university"></i>
+                            {% if complaint.forwarded_to_govt %}Forwarded to Govt{% else %}Forward to Govt{% endif %}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: center;">
+            <a href="{{ url_for('dept_complaints', dept_name=dept_name) }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .badge-secondary {
+        background: #f5f5f5;
+        color: #616161;
+    }
+</style>
+{% endblock %}

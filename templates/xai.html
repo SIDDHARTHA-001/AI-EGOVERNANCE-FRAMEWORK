@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}XAI - AI Assistant{% endblock %}
+{% block content %}
+<div class="xai-container">
+    <div class="page-header">
+        <h1><i class="fas fa-robot"></i> XAI - Explainable AI</h1>
+        <p>AI-powered governance assistance using Gemini</p>
+    </div>
+
+    <div class="block-card">
+        <h3><i class="fas fa-brain"></i> Ask the AI Assistant</h3>
+        <form method="POST" style="margin-top:15px;">
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> Category</label>
+                <select name="category">
+                    <option value="general">General Governance</option>
+                    <option value="medical">Medical / Healthcare</option>
+                    <option value="tax">Tax / Revenue</option>
+                    <option value="education">Education</option>
+                    <option value="transport">Transport</option>
+                    <option value="agriculture">Agriculture</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-question-circle"></i> Your Query</label>
+                <textarea name="query" required placeholder="Enter your question (e.g., medical symptoms, tax queries, governance questions...)">{{ query or '' }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Get AI Response</button>
+        </form>
+    </div>
+
+    {% if response %}
+    <div class="block-card" style="margin-top:20px;">
+        <h3><i class="fas fa-comment-dots"></i> AI Response</h3>
+        <div class="xai-response">{{ response }}</div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

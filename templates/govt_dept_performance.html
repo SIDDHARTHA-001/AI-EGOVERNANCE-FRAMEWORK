@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Department Performance{% endblock %}
+{% block content %}
+<div class="container-fluid" style="margin-top: 20px; padding: 0 30px;">
+    <div style="margin-bottom: 25px;">
+        <a href="{{ url_for('govt_dashboard') }}" class="btn btn-sm btn-outline-secondary mb-3"><i
+                class="fas fa-arrow-left"></i> Dashboard</a>
+        <h2><i class="fas fa-building"></i> Department Performance Metrics</h2>
+    </div>
+
+    <div class="row">
+        {% for dept in metrics %}
+        <div class="col-md-4 mb-4">
+            <div class="block-card animate__animated animate__fadeInUp">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h4 style="margin:0;">{{ dept.name }}</h4>
+                    <span class="badge" style="background: #e3f2fd; color: #0d47a1;">Score: 8.5/10</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div style="text-align: center; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                        <h3 style="margin:0; color: #333;">{{ dept.total }}</h3>
+                        <small>Total Cases</small>
+                    </div>
+                    <div style="text-align: center; padding: 10px; background: #e8f5e9; border-radius: 8px;">
+                        <h3 style="margin:0; color: #1b5e20;">{{ dept.rate }}%</h3>
+                        <small>Resolution Rate</small>
+                    </div>
+                </div>
+
+                <div class="progress mb-2" style="height: 8px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ dept.rate }}%"></div>
+                </div>
+
+                <div style="font-size: 0.9rem; color: #666; margin-top: 15px;">
+                    <i class="fas fa-clock"></i> Avg Response: <strong>{{ dept.avg_time }}</strong> (Target: < 3 days)
+                        </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="block-card">
+                    <h4>Resolution Efficiency Comparison</h4>
+                    <canvas id="efficiencyChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('efficiencyChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ metrics| map(attribute = 'name') | list | tojson }},
+            datasets: [{
+                label: 'Resolution Rate (%)',
+                data: {{ metrics| map(attribute = 'rate') | list | tojson }},
+            backgroundColor: 'rgba(75, 192, 192, 0.6)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+            borderWidth: 1
+            }]
+        },
+            options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, max: 100 }
+            }
+        }
+    });
+    </script>
+    {% endblock %}

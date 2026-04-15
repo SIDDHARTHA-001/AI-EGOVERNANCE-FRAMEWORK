@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Complaints Analytics{% endblock %}
+{% block content %}
+<div class="container-fluid" style="margin-top: 20px; padding: 0 30px;">
+    <div style="margin-bottom: 25px;">
+        <a href="{{ url_for('govt_dashboard') }}" class="btn btn-sm btn-outline-secondary mb-3"><i
+                class="fas fa-arrow-left"></i> Dashboard</a>
+        <h2><i class="fas fa-chart-pie"></i> Complaints Analytics</h2>
+    </div>
+
+    <div class="row">
+        <!-- Trend Line Chart -->
+        <div class="col-md-8 mb-4">
+            <div class="block-card">
+                <h4>Submission Trend (Last 7 Days)</h4>
+                <canvas id="trendChart" height="150"></canvas>
+            </div>
+        </div>
+
+        <!-- Priority Breakdown -->
+        <div class="col-md-4 mb-4">
+            <div class="block-card">
+                <h4>Priority Distribution</h4>
+                <canvas id="priorityChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Category Breakdown -->
+        <div class="col-md-12">
+            <div class="block-card">
+                <h4>Complaints by Category</h4>
+                <canvas id="categoryChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Prepare Data
+    const datesData = {{ dates.values() | list | tojson }};
+    const datesLabels = {{ dates.keys() | list | tojson }};
+
+    const prioritiesData = {{ priorities | tojson }};
+
+    const categoriesData = {{ categories.values() | list | tojson }};
+    const categoriesLabels = {{ categories.keys() | list | tojson }};
+
+    // Trend Chart
+    new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+            labels: datesLabels,
+            datasets: [{
+                label: 'New Complaints',
+                data: datesData,
+                borderColor: '#4facfe',
+                tension: 0.4,
+                fill: true,
+                backgroundColor: 'rgba(79, 172, 254, 0.1)'
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // Priority Chart
+    new Chart(document.getElementById('priorityChart'), {
+        type: 'pie',
+        data: {
+            labels: Object.keys(prioritiesData),
+            datasets: [{
+                data: Object.values(prioritiesData),
+                backgroundColor: ['#ff5858', '#fec107', '#00f260']
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    // Category Chart
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'bar',
+        data: {
+            labels: categoriesLabels,
+            datasets: [{
+                label: 'Count',
+                data: categoriesData,
+                backgroundColor: '#a18cd1'
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true
+        }
+    });
+</script>
+{% endblock %}

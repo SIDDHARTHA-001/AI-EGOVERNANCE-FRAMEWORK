@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{{ dept_name }} - Verification{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-check-circle"></i> Verification Status</h1>
+    <p>{{ dept_name }} Department - Admin Verification</p>
+</div>
+
+<div class="dept-nav">
+    <a href="{{ url_for('dept_dashboard', dept_name=dept_name) }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="{{ url_for('dept_vault', dept_name=dept_name) }}"><i class="fas fa-lock"></i> Secure Vault</a>
+    <a href="{{ url_for('dept_verification', dept_name=dept_name) }}" class="active"><i class="fas fa-check-circle"></i>
+        Verification</a>
+    <a href="{{ url_for('dept_logs', dept_name=dept_name) }}"><i class="fas fa-list"></i> Logs</a>
+    <a href="{{ url_for('dept_analytics', dept_name=dept_name) }}"><i class="fas fa-chart-bar"></i> Analytics</a>
+    <a href="{{ url_for('dept_user_requests', dept_name=dept_name) }}"><i class="fas fa-inbox"></i> User Requests</a>
+    <a href="{{ url_for('dept_complaints', dept_name=dept_name) }}"><i class="fas fa-clipboard-list"></i> Complaints</a>
+    <a href="{{ url_for('dept_key_management', dept_name=dept_name) }}"><i class="fas fa-key"></i> Key Management</a>
+    <a href="{{ url_for('dept_profile', dept_name=dept_name) }}"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="{{ url_for('dept_resources', dept_name=dept_name) }}"><i class="fas fa-boxes"></i> Resources</a>
+    <a href="{{ url_for('dept_reports', dept_name=dept_name) }}"><i class="fas fa-file-alt"></i> Reports</a>
+</div>
+
+<div class="block-card">
+    <h3><i class="fas fa-shield-alt"></i> Verification Details</h3>
+    <div style="text-align:center;padding:30px;">
+        {% if dept.is_verified %}
+        <i class="fas fa-check-circle" style="font-size:4rem;color:#28a745;"></i>
+        <h2 style="margin-top:15px;color:#28a745;">Verified & Approved</h2>
+        <p style="color:#666;margin-top:10px;">This department has been approved by the Root Authority (Admin).</p>
+        {% else %}
+        <i class="fas fa-clock" style="font-size:4rem;color:#ffc107;"></i>
+        <h2 style="margin-top:15px;color:#856404;">Pending Verification</h2>
+        <p style="color:#666;margin-top:10px;">Awaiting approval from the Root Authority (Admin).</p>
+        {% endif %}
+    </div>
+    <div class="grid-2" style="margin-top:20px;">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-building"></i></div>
+            <div class="stat-label">Department</div>
+            <div class="stat-value" style="font-size:1.2rem;">{{ dept_name }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-lock"></i></div>
+            <div class="stat-label">Encryption</div>
+            <div class="stat-value" style="font-size:1.2rem;">AES-128</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

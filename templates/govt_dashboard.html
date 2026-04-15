@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block title %}Government Monitoring Dashboard{% endblock %}
+{% block content %}
+<div class="container-fluid" style="margin-top: 20px; padding: 0 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h2 class="animate__animated animate__fadeInLeft"><i class="fas fa-chart-line"></i> Government Monitoring
+            Dashboard</h2>
+        <div style="font-size: 0.9rem; color: #666;">
+            Last Updated: <span id="current-time"></span>
+        </div>
+    </div>
+
+    <!-- Key Metrics Cards -->
+    <div class="row animate__animated animate__fadeInUp">
+        <div class="col-md-3">
+            <div class="block-card dashboard-card" style="border-left: 5px solid #4facfe;">
+                <div class="card-icon"><i class="fas fa-file-alt"></i></div>
+                <h3>{{ total }}</h3>
+                <p>Total Complaints</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="block-card dashboard-card" style="border-left: 5px solid #fec107;">
+                <div class="card-icon" style="color: #fec107;"><i class="fas fa-clock"></i></div>
+                <h3>{{ pending }}</h3>
+                <p>Pending Action</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="block-card dashboard-card" style="border-left: 5px solid #00f260;">
+                <div class="card-icon" style="color: #00f260;"><i class="fas fa-check-circle"></i></div>
+                <h3>{{ resolved }}</h3>
+                <p>Resolved Cases</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="block-card dashboard-card" style="border-left: 5px solid #ff5858;">
+                <div class="card-icon" style="color: #ff5858;"><i class="fas fa-university"></i></div>
+                <h3>{{ forwarded }}</h3>
+                <p>Escalated to Govt</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="row" style="margin-bottom: 30px;">
+        <div class="col-12">
+            <div class="block-card" style="padding: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="{{ url_for('govt_complaints_analytics') }}" class="btn btn-outline-primary"><i
+                        class="fas fa-chart-pie"></i> Analytics</a>
+                <a href="{{ url_for('govt_dept_performance') }}" class="btn btn-outline-primary"><i
+                        class="fas fa-building"></i> Performance</a>
+                <a href="{{ url_for('govt_user_analytics') }}" class="btn btn-outline-primary"><i
+                        class="fas fa-users"></i> Users</a>
+                <a href="{{ url_for('govt_realtime') }}" class="btn btn-outline-danger"><i
+                        class="fas fa-satellite-dish"></i> Real-time</a>
+                <a href="{{ url_for('govt_complaint_tracking') }}" class="btn btn-outline-secondary"><i
+                        class="fas fa-search"></i> Tracking</a>
+                <a href="{{ url_for('govt_reports') }}" class="btn btn-outline-secondary"><i
+                        class="fas fa-file-download"></i> Reports</a>
+                <a href="{{ url_for('govt_dept_management') }}" class="btn btn-outline-dark"><i
+                        class="fas fa-tasks"></i> Dept Mgmt</a>
+                <a href="{{ url_for('govt_user_management') }}" class="btn btn-outline-dark"><i
+                        class="fas fa-user-cog"></i> User Mgmt</a>
+                <a href="{{ url_for('govt_system_audit') }}" class="btn btn-outline-dark"><i
+                        class="fas fa-shield-alt"></i> Audit Logs</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+        <div class="col-md-6">
+            <div class="block-card" style="height: 100%;">
+                <h4>Department Workload</h4>
+                <canvas id="deptChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="block-card" style="height: 100%;">
+                <h4>Status Distribution</h4>
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-card {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard-card h3 {
+        font-size: 2.5rem;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    .dashboard-card p {
+        color: #666;
+        margin: 0;
+        font-weight: 500;
+    }
+
+    .card-icon {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 3rem;
+        opacity: 0.1;
+        color: #4facfe;
+    }
+</style>
+
+<script>
+    // Update Time
+    document.getElementById('current-time').innerText = new Date().toLocaleString();
+
+    // Department Chart
+    const deptCtx = document.getElementById('deptChart').getContext('2d');
+    new Chart(deptCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ dept_counts.keys() | list | tojson }},
+        datasets: [{
+            label: 'Complaints',
+            data: {{ dept_counts.values() | list | tojson }},
+        backgroundColor: '#4facfe',
+        borderRadius: 5
+            }]
+        },
+        options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+    });
+
+    // Status Chart
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Pending', 'Resolved', 'Escalated'],
+            datasets: [{
+                data: [{{ pending }}, {{ resolved }}, {{ forwarded }}],
+        backgroundColor: ['#fec107', '#00f260', '#ff5858']
+            }]
+        },
+        options: {
+        responsive: true,
+        cutout: '70%'
+    }
+    });
+</script>
+{% endblock %}

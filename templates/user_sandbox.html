@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}{{ dept_name }} Sandbox{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-th-large"></i> {{ dept_name }} Sandbox</h1>
+    <p>Welcome, {{ username }} - Access department-specific services</p>
+</div>
+
+<div class="sandbox-grid">
+    {% set forms = {
+        'Education': [
+            {'title': 'Student Enrollment', 'icon': 'fa-graduation-cap'},
+            {'title': 'Scholarship Application', 'icon': 'fa-award'},
+            {'title': 'Teacher Registration', 'icon': 'fa-chalkboard-teacher'},
+            {'title': 'Exam Registration', 'icon': 'fa-file-alt'},
+            {'title': 'Infrastructure Request', 'icon': 'fa-building'}
+        ],
+        'Healthcare': [
+            {'title': 'Patient Registration', 'icon': 'fa-user-injured'},
+            {'title': 'Vaccination Record', 'icon': 'fa-syringe'},
+            {'title': 'Medicine Request', 'icon': 'fa-pills'},
+            {'title': 'Health Camp Registration', 'icon': 'fa-campground'},
+            {'title': 'Emergency Report', 'icon': 'fa-ambulance'}
+        ],
+        'Revenue': [
+            {'title': 'Tax Filing', 'icon': 'fa-file-invoice-dollar'},
+            {'title': 'Property Registration', 'icon': 'fa-home'},
+            {'title': 'Revenue Complaint', 'icon': 'fa-exclamation-triangle'},
+            {'title': 'License Application', 'icon': 'fa-id-card'},
+            {'title': 'Refund Request', 'icon': 'fa-undo'}
+        ],
+        'Transport': [
+            {'title': 'Vehicle Registration', 'icon': 'fa-car'},
+            {'title': 'Driving License', 'icon': 'fa-id-badge'},
+            {'title': 'Route Permit', 'icon': 'fa-route'},
+            {'title': 'Traffic Violation', 'icon': 'fa-traffic-light'},
+            {'title': 'Public Transport Feedback', 'icon': 'fa-bus'}
+        ],
+        'Agriculture': [
+            {'title': 'Farmer Registration', 'icon': 'fa-seedling'},
+            {'title': 'Subsidy Application', 'icon': 'fa-hand-holding-usd'},
+            {'title': 'Crop Insurance', 'icon': 'fa-shield-alt'},
+            {'title': 'Equipment Request', 'icon': 'fa-tractor'},
+            {'title': 'Market Price Report', 'icon': 'fa-chart-line'}
+        ]
+    } %}
+
+    {% for form in forms.get(dept_name, []) %}
+    <a href="{{ url_for('user_form', dept_name=dept_name, form_id=loop.index) }}" class="sandbox-card">
+        <i class="fas {{ form.icon }}"></i>
+        <span>{{ form.title }}</span>
+    </a>
+    {% endfor %}
+
+    <a href="{{ url_for('user_upload', dept_name=dept_name) }}" class="sandbox-card">
+        <i class="fas fa-upload"></i>
+        <span>Secure File Upload</span>
+    </a>
+</div>
+
+<div style="margin-top:20px;">
+    <a href="{{ url_for('user_select_dept') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Departments</a>
+</div>
+{% endblock %}

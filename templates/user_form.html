@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ form.title }}{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas {{ form.icon }}"></i> {{ form.title }}</h1>
+    <p>{{ dept_name }} Department - Service Form</p>
+</div>
+
+<div class="block-card" style="max-width:600px;margin:0 auto;">
+    <h3><i class="fas fa-edit"></i> Fill in the Details</h3>
+    <form method="POST" style="margin-top:15px;">
+        {% for field in form.fields %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {% if field.type == 'textarea' %}
+                <textarea name="{{ field.name }}" required placeholder="Enter {{ field.label|lower }}"></textarea>
+            {% else %}
+                <input type="{{ field.type }}" name="{{ field.name }}" required placeholder="Enter {{ field.label|lower }}">
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Submit</button>
+    </form>
+</div>
+
+<div style="margin-top:20px;text-align:center;">
+    <a href="{{ url_for('user_sandbox', dept_name=dept_name) }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Sandbox</a>
+</div>
+{% endblock %}

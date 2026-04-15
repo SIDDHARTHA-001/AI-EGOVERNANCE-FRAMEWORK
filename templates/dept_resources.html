@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}{{ dept_name }} - Resources{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-boxes"></i> Resource Allocation</h1>
+    <p>{{ dept_name }} Department - Resource Management</p>
+</div>
+
+<div class="dept-nav">
+    <a href="{{ url_for('dept_dashboard', dept_name=dept_name) }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="{{ url_for('dept_vault', dept_name=dept_name) }}"><i class="fas fa-lock"></i> Secure Vault</a>
+    <a href="{{ url_for('dept_verification', dept_name=dept_name) }}"><i class="fas fa-check-circle"></i>
+        Verification</a>
+    <a href="{{ url_for('dept_logs', dept_name=dept_name) }}"><i class="fas fa-list"></i> Logs</a>
+    <a href="{{ url_for('dept_analytics', dept_name=dept_name) }}"><i class="fas fa-chart-bar"></i> Analytics</a>
+    <a href="{{ url_for('dept_user_requests', dept_name=dept_name) }}"><i class="fas fa-inbox"></i> User Requests</a>
+    <a href="{{ url_for('dept_complaints', dept_name=dept_name) }}"><i class="fas fa-clipboard-list"></i> Complaints</a>
+    <a href="{{ url_for('dept_key_management', dept_name=dept_name) }}"><i class="fas fa-key"></i> Key Management</a>
+    <a href="{{ url_for('dept_profile', dept_name=dept_name) }}"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="{{ url_for('dept_resources', dept_name=dept_name) }}" class="active"><i class="fas fa-boxes"></i>
+        Resources</a>
+    <a href="{{ url_for('dept_reports', dept_name=dept_name) }}"><i class="fas fa-file-alt"></i> Reports</a>
+</div>
+
+<div class="grid-2">
+    <div class="block-card">
+        <h3><i class="fas fa-plus-circle"></i> Add Resource</h3>
+        <form method="POST">
+            <div class="form-group">
+                <label>Resource Name</label>
+                <input type="text" name="name" required placeholder="Enter resource name">
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                <select name="type" required>
+                    <option value="Equipment">Equipment</option>
+                    <option value="Personnel">Personnel</option>
+                    <option value="Budget">Budget</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Software">Software</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Quantity</label>
+                <input type="number" name="quantity" required placeholder="Enter quantity">
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status">
+                    <option value="Available">Available</option>
+                    <option value="In Use">In Use</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Resource</button>
+        </form>
+    </div>
+    <div class="block-card">
+        <h3><i class="fas fa-list-ul"></i> Allocated Resources</h3>
+        {% if resources %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Qty</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for res in resources %}
+                    <tr>
+                        <td>{{ res.name }}</td>
+                        <td>{{ res.type }}</td>
+                        <td>{{ res.quantity }}</td>
+                        <td><span class="badge badge-info">{{ res.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-boxes"></i>
+            <p>No resources allocated yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

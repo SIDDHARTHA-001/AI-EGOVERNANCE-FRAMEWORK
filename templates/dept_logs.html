@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}{{ dept_name }} - Logs{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-list"></i> Department Logs</h1>
+    <p>{{ dept_name }} Department - Activity History</p>
+</div>
+
+<div class="dept-nav">
+    <a href="{{ url_for('dept_dashboard', dept_name=dept_name) }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="{{ url_for('dept_vault', dept_name=dept_name) }}"><i class="fas fa-lock"></i> Secure Vault</a>
+    <a href="{{ url_for('dept_verification', dept_name=dept_name) }}"><i class="fas fa-check-circle"></i>
+        Verification</a>
+    <a href="{{ url_for('dept_logs', dept_name=dept_name) }}" class="active"><i class="fas fa-list"></i> Logs</a>
+    <a href="{{ url_for('dept_analytics', dept_name=dept_name) }}"><i class="fas fa-chart-bar"></i> Analytics</a>
+    <a href="{{ url_for('dept_user_requests', dept_name=dept_name) }}"><i class="fas fa-inbox"></i> User Requests</a>
+    <a href="{{ url_for('dept_complaints', dept_name=dept_name) }}"><i class="fas fa-clipboard-list"></i> Complaints</a>
+    <a href="{{ url_for('dept_key_management', dept_name=dept_name) }}"><i class="fas fa-key"></i> Key Management</a>
+    <a href="{{ url_for('dept_profile', dept_name=dept_name) }}"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="{{ url_for('dept_resources', dept_name=dept_name) }}"><i class="fas fa-boxes"></i> Resources</a>
+    <a href="{{ url_for('dept_reports', dept_name=dept_name) }}"><i class="fas fa-file-alt"></i> Reports</a>
+</div>
+
+<div class="block-card">
+    <h3><i class="fas fa-history"></i> Activity Log</h3>
+    {% if logs %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Action</th>
+                    <th>User</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.timestamp }}</td>
+                    <td><span class="badge badge-info">{{ log.action }}</span></td>
+                    <td>{{ log.user }}</td>
+                    <td>{{ log.details }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <p>No logs recorded yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

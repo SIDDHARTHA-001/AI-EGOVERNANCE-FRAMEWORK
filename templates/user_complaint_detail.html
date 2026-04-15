@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block title %}Complaint Details{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 900px; margin-top: 30px;">
+    <div class="block-card">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+            <h2><i class="fas fa-file-alt"></i> Complaint Details</h2>
+            <span
+                class="badge badge-{{ 'success' if complaint.status == 'Resolved' else 'warning' if complaint.status == 'Pending' else 'primary' }}"
+                style="font-size: 1rem; padding: 8px 15px;">
+                {{ complaint.status }}
+            </span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <h4 style="color: #0f3460; margin-bottom: 10px;">{{ complaint.title }}</h4>
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">
+                    <i class="fas fa-clock"></i> Submitted on: {{ complaint.created_at }} |
+                    <i class="fas fa-tag"></i> ID: <strong>{{ complaint.complaint_id }}</strong>
+                </p>
+
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h5 style="color: #333; margin-bottom: 10px;"><i class="fas fa-align-left"></i> Description</h5>
+                    <p style="line-height: 1.6;">{{ complaint.description }}</p>
+                </div>
+
+                {% if complaint.xai_suggestions %}
+                <div
+                    style="background: #e3f2fd; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #2196f3;">
+                    <h5 style="color: #0d47a1; margin-bottom: 10px;">
+                        <i class="fas fa-robot"></i> AI Suggestions & Next Steps
+                    </h5>
+                    <div style="white-space: pre-line; color: #1565c0;">
+                        {{ complaint.xai_suggestions }}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if complaint.file_path %}
+                <div style="margin-bottom: 20px;">
+                    <h5><i class="fas fa-paperclip"></i> Attached Evidence</h5>
+                    <a href="{{ url_for('decrypt_file', filename=complaint.file_path) }}" target="_blank"
+                        class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-external-link-alt"></i> View Attachment
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4">
+                <div style="background: #fff; border: 1px solid #eee; padding: 15px; border-radius: 8px;">
+                    <h5 style="margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Info</h5>
+                    <p><strong>Department:</strong> {{ complaint.department }}</p>
+                    <p><strong>Priority:</strong> {{ complaint.priority }}</p>
+                    <p><strong>Last Updated:</strong> {{ complaint.updated_at }}</p>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h5 style="margin-bottom: 15px;"><i class="fas fa-history"></i> Timeline</h5>
+                    <ul class="timeline">
+                        {% for event in complaint.status_history %}
+                        <li>
+                            <p class="mb-0"><strong>{{ event.status }}</strong></p>
+                            <small class="text-muted">{{ event.timestamp }}</small>
+                            {% if event.note %}
+                            <p class="mb-0" style="font-size: 0.85rem; color: #666; margin-top: 4px;">{{ event.note }}
+                            </p>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="{{ url_for('user_my_complaints') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Complaints
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline {
+        list-style: none;
+        padding: 0;
+        border-left: 2px solid #eee;
+        margin-left: 10px;
+    }
+
+    .timeline li {
+        padding-left: 20px;
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .timeline li::before {
+        content: '';
+        width: 12px;
+        height: 12px;
+        background: #e94560;
+        border-radius: 50%;
+        position: absolute;
+        left: -7px;
+        top: 5px;
+    }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .badge-info {
+        background: #e3f2fd;
+        color: #0d47a1;
+    }
+
+    .badge-success {
+        background: #e8f5e9;
+        color: #1b5e20;
+    }
+
+    .badge-warning {
+        background: #fff3e0;
+        color: #e65100;
+    }
+
+    .badge-primary {
+        background: #e8eaf6;
+        color: #283593;
+    }
+</style>
+{% endblock %}

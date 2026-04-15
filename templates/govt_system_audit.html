@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}System Audit{% endblock %}
+{% block content %}
+<div class="container-fluid" style="margin-top: 20px; padding: 0 30px;">
+    <div style="margin-bottom: 25px;">
+        <a href="{{ url_for('govt_dashboard') }}" class="btn btn-sm btn-outline-secondary mb-3"><i
+                class="fas fa-arrow-left"></i> Dashboard</a>
+        <h2><i class="fas fa-shield-alt"></i> System Audit Logs</h2>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="block-card">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User</th>
+                                <th>Department</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in logs %}
+                            <tr>
+                                <td style="white-space:nowrap;">{{ log.timestamp }}</td>
+                                <td><strong>{{ log.user }}</strong></td>
+                                <td><span class="badge badge-light">{{ log.department }}</span></td>
+                                <td>{{ log.action }}</td>
+                                <td class="text-muted">{{ log.details }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

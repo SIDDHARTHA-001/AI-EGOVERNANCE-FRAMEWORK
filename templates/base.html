@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}XAI E-Governance{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-landmark"></i> XAI E-Governance
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a>
+            <a href="{{ url_for('xai_page') }}"><i class="fas fa-robot"></i> XAI</a>
+            {% if session.get('admin') %}
+            <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-cog"></i> Admin</a>
+            <a href="{{ url_for('govt_dashboard') }}"><i class="fas fa-chart-line"></i> Monitoring</a>
+            <a href="{{ url_for('admin_logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            {% elif session.get('department') %}
+            <a href="{{ url_for('dept_dashboard', dept_name=session['department']) }}"><i class="fas fa-building"></i>
+                {{ session['department'] }}</a>
+            <a href="{{ url_for('dept_logout', dept_name=session['department']) }}"><i class="fas fa-sign-out-alt"></i>
+                Logout</a>
+            {% elif session.get('user') %}
+            <a href="{{ url_for('user_dashboard') }}"><i class="fas fa-columns"></i> Dashboard</a>
+            <a href="{{ url_for('user_logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            {% else %}
+            <a href="{{ url_for('admin_login') }}"><i class="fas fa-user-shield"></i> Admin</a>
+            <a href="{{ url_for('dept_login') }}"><i class="fas fa-building"></i> Department</a>
+            <a href="{{ url_for('user_login') }}"><i class="fas fa-user"></i> User</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            <i
+                class="fas {% if category == 'success' %}fa-check-circle{% elif category == 'danger' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <p><i class="fas fa-shield-alt"></i> XAI E-Governance Framework | Secured with AES-128 Encryption</p>
+    </footer>
+
+    <script>
+        // Global Password Visibility Toggle
+        document.addEventListener('DOMContentLoaded', function () {
+            const passwordFields = document.querySelectorAll('input[type="password"]');
+            passwordFields.forEach(field => {
+                // Wrap in password-group
+                const wrapper = document.createElement('div');
+                wrapper.className = 'password-group';
+                field.parentNode.insertBefore(wrapper, field);
+                wrapper.appendChild(field);
+
+                // Add toggle icon
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-eye toggle-password';
+                wrapper.appendChild(icon);
+
+                icon.addEventListener('click', function () {
+                    if (field.type === 'password') {
+                        field.type = 'text';
+                        this.className = 'fas fa-eye-slash toggle-password';
+                    } else {
+                        field.type = 'password';
+                        this.className = 'fas fa-eye toggle-password';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

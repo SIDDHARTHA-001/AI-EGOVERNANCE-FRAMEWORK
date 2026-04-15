@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}XAI E-Governance Framework{% endblock %}
+{% block content %}
+<div class="hero-section">
+    <i class="fas fa-landmark" style="font-size:3rem;color:#e94560;margin-bottom:15px;"></i>
+    <h1>XAI E-Governance Framework</h1>
+    <p>A secure, AI-powered digital governance platform with AES-128 encryption, department management, and explainable AI integration.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('admin_login') }}" class="btn btn-primary"><i class="fas fa-user-shield"></i> Admin Portal</a>
+        <a href="{{ url_for('dept_login') }}" class="btn btn-outline"><i class="fas fa-building"></i> Department Portal</a>
+        <a href="{{ url_for('user_login') }}" class="btn btn-outline"><i class="fas fa-user"></i> User Portal</a>
+    </div>
+</div>
+
+<div class="grid-3">
+    <div class="portal-card">
+        <div class="portal-icon"><i class="fas fa-user-shield"></i></div>
+        <h3>Admin (Government Cloud)</h3>
+        <p>Root authority for department approval, audit logs, and encrypted file transfer monitoring.</p>
+        <a href="{{ url_for('admin_login') }}" class="btn btn-primary btn-sm">Access Admin</a>
+    </div>
+    <div class="portal-card">
+        <div class="portal-icon"><i class="fas fa-building"></i></div>
+        <h3>Edge Departments</h3>
+        <p>Education, Healthcare, Revenue, Transport, Agriculture — each with secure vault and analytics.</p>
+        <a href="{{ url_for('dept_login') }}" class="btn btn-primary btn-sm">Access Department</a>
+    </div>
+    <div class="portal-card">
+        <div class="portal-icon"><i class="fas fa-users"></i></div>
+        <h3>Citizen Portal</h3>
+        <p>Unified signup portal where citizens access department-specific sandboxes with functional forms.</p>
+        <a href="{{ url_for('user_signup') }}" class="btn btn-primary btn-sm">Sign Up</a>
+    </div>
+</div>
+
+<div class="block-card" style="margin-top:30px;">
+    <h3><i class="fas fa-lock"></i> Security Architecture</h3>
+    <div class="grid-3" style="margin-top:15px;">
+        <div style="text-align:center;padding:15px;">
+            <i class="fas fa-key" style="font-size:2rem;color:#e94560;"></i>
+            <p style="margin-top:10px;font-weight:600;">AES-128 Encryption</p>
+            <p style="font-size:0.85rem;color:#666;">Fernet symmetric encryption for all file transfers</p>
+        </div>
+        <div style="text-align:center;padding:15px;">
+            <i class="fas fa-exchange-alt" style="font-size:2rem;color:#e94560;"></i>
+            <p style="margin-top:10px;font-weight:600;">Secure File Transfer</p>
+            <p style="font-size:0.85rem;color:#666;">Encrypted upload/download with shared secret key</p>
+        </div>
+        <div style="text-align:center;padding:15px;">
+            <i class="fas fa-robot" style="font-size:2rem;color:#e94560;"></i>
+            <p style="margin-top:10px;font-weight:600;">XAI Integration</p>
+            <p style="font-size:0.85rem;color:#666;">Gemini-powered explainable AI for governance queries</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

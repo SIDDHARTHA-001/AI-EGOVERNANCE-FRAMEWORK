@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% block title %}Reports & Export{% endblock %}
+{% block content %}
+<div class="container-fluid" style="margin-top: 20px; padding: 0 30px;">
+    <div style="margin-bottom: 25px;">
+        <a href="{{ url_for('govt_dashboard') }}" class="btn btn-sm btn-outline-secondary mb-3"><i
+                class="fas fa-arrow-left"></i> Dashboard</a>
+        <h2><i class="fas fa-file-download"></i> Reports & Data Export</h2>
+    </div>
+
+    <div class="row">
+        <!-- Monthly Report Card -->
+        <div class="col-md-4">
+            <div class="block-card text-center p-4">
+                <i class="fas fa-file-pdf fa-3x text-danger mb-3"></i>
+                <h4>Monthly Summary Report</h4>
+                <p class="text-muted">Comprehensive PDF report of all departmental activities for the current month.</p>
+                <a href="{{ url_for('govt_export_pdf') }}" class="btn btn-outline-danger btn-block"><i
+                        class="fas fa-download"></i> Download Report (Text)</a>
+            </div>
+        </div>
+
+        <!-- Raw Data Export -->
+        <div class="col-md-4">
+            <div class="block-card text-center p-4">
+                <i class="fas fa-file-csv fa-3x text-success mb-3"></i>
+                <h4>Raw Data Export</h4>
+                <p class="text-muted">Export all complaint data in CSV format for external analysis.</p>
+                <a href="{{ url_for('govt_export_csv') }}" class="btn btn-outline-success btn-block"><i
+                        class="fas fa-download"></i> Export CSV</a>
+            </div>
+        </div>
+
+        <!-- Custom Report -->
+        <div class="col-md-4">
+            <div class="block-card text-center p-4">
+                <i class="fas fa-filter fa-3x text-primary mb-3"></i>
+                <h4>Custom Report</h4>
+                <p class="text-muted">Generate specific reports based on date range and department filters.</p>
+                <button class="btn btn-outline-primary btn-block" data-toggle="modal" data-target="#customReportModal">
+                    <i class="fas fa-cog"></i> Configure
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Report Modal -->
+    <div class="modal fade" id="customReportModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-cog"></i> Configure Custom Report</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form action="{{ url_for('govt_custom_report') }}" method="POST">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" name="start_date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" name="end_date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select name="department" class="form-control">
+                                <option value="All">All Departments</option>
+                                <option value="Education">Education</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Revenue">Revenue</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Agriculture">Agriculture</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select name="status" class="form-control">
+                                <option value="All">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Generate Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="block-card">
+                <h4><i class="fas fa-history"></i> Recent Generated Reports</h4>
+                <div class="table-container">
+                    <table class="table hover">
+                        <thead>
+                            <tr>
+                                <th>Report Name</th>
+                                <th>Type</th>
+                                <th>Generated On</th>
+                                <th>Size</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>May 2024 Summary</td>
+                                <td>PDF</td>
+                                <td>2024-05-31 23:59</td>
+                                <td>2.4 MB</td>
+                                <td><a href="{{ url_for('govt_export_pdf') }}" class="btn btn-sm btn-outline-primary"><i
+                                            class="fas fa-download"></i></a></td>
+                            </tr>
+                            <tr>
+                                <td>Q1 2024 Analysis</td>
+                                <td>XLSX</td>
+                                <td>2024-04-01 09:00</td>
+                                <td>1.1 MB</td>
+                                <td><a href="{{ url_for('govt_export_csv') }}" class="btn btn-sm btn-outline-primary"><i
+                                            class="fas fa-download"></i></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

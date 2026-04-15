@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}{{ dept_name }} Complaints{% endblock %}
+{% block content %}
+<div class="container" style="margin-top: 30px;">
+    <div class="block-card">
+        <h2 style="margin-bottom: 20px;"><i class="fas fa-clipboard-list"></i> Department Complaints - {{ dept_name }}
+            <div class="dept-nav">
+                <a href="{{ url_for('dept_dashboard', dept_name=dept_name) }}"><i class="fas fa-tachometer-alt"></i>
+                    Dashboard</a>
+                <a href="{{ url_for('dept_vault', dept_name=dept_name) }}"><i class="fas fa-lock"></i> Secure Vault</a>
+                <a href="{{ url_for('dept_verification', dept_name=dept_name) }}"><i class="fas fa-check-circle"></i>
+                    Verification</a>
+                <a href="{{ url_for('dept_logs', dept_name=dept_name) }}"><i class="fas fa-list"></i> Logs</a>
+                <a href="{{ url_for('dept_analytics', dept_name=dept_name) }}"><i class="fas fa-chart-bar"></i>
+                    Analytics</a>
+                <a href="{{ url_for('dept_user_requests', dept_name=dept_name) }}"><i class="fas fa-inbox"></i> User
+                    Requests</a>
+                <a href="{{ url_for('dept_complaints', dept_name=dept_name) }}" class="active"><i
+                        class="fas fa-clipboard-list"></i> Complaints</a>
+                <a href="{{ url_for('dept_key_management', dept_name=dept_name) }}"><i class="fas fa-key"></i> Key
+                    Management</a>
+                <a href="{{ url_for('dept_profile', dept_name=dept_name) }}"><i class="fas fa-id-card"></i> Profile</a>
+                <a href="{{ url_for('dept_resources', dept_name=dept_name) }}"><i class="fas fa-boxes"></i>
+                    Resources</a>
+                <a href="{{ url_for('dept_reports', dept_name=dept_name) }}"><i class="fas fa-file-alt"></i> Reports</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Title</th>
+                            <th>Date</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for comp in complaints %}
+                        <tr>
+                            <td><strong>{{ comp.complaint_id }}</strong></td>
+                            <td>{{ comp.user }}</td>
+                            <td>{{ comp.title }}</td>
+                            <td>{{ comp.created_at }}</td>
+                            <td>
+                                <span
+                                    class="badge badge-{{ 'danger' if comp.priority == 'High' else 'warning' if comp.priority == 'Medium' else 'info' }}">
+                                    {{ comp.priority }}
+                                </span>
+                            </td>
+                            <td>
+                                <span
+                                    class="badge badge-{{ 'success' if comp.status == 'Resolved' else 'warning' if comp.status == 'Pending' else 'secondary' }}">
+                                    {{ comp.status }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('dept_complaint_detail', dept_name=dept_name, complaint_id=comp.complaint_id) }}"
+                                    class="btn btn-sm btn-outline-primary">
+                                    Manage
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center">No complaints found assigned to this department.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+    </div>
+</div>
+
+<style>
+    .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    .badge-danger {
+        background: #ffebee;
+        color: #c62828;
+    }
+
+    .badge-warning {
+        background: #fff3e0;
+        color: #e65100;
+    }
+
+    .badge-info {
+        background: #e3f2fd;
+        color: #0d47a1;
+    }
+
+    .badge-success {
+        background: #e8f5e9;
+        color: #1b5e20;
+    }
+
+    .badge-secondary {
+        background: #f5f5f5;
+        color: #616161;
+    }
+
+    .table th {
+        background: #f8f9fa;
+        color: #495057;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+</style>
+{% endblock %}

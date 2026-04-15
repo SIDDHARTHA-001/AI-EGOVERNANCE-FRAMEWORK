@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Secure File Upload{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-upload"></i> Secure File Upload</h1>
+    <p>{{ dept_name }} Department - Encrypted File Transfer</p>
+</div>
+
+<div class="grid-2">
+    <div class="block-card">
+        <h3><i class="fas fa-cloud-upload-alt"></i> Upload File</h3>
+        <p style="color:#666;margin-bottom:15px;">Files are automatically encrypted with AES-128 before storage.</p>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label><i class="fas fa-file"></i> Select File</label>
+                <input type="file" name="file" required>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-shield-alt"></i> Encrypt & Upload</button>
+        </form>
+    </div>
+
+    <div class="block-card">
+        <h3><i class="fas fa-folder"></i> Available Files</h3>
+        {% if files %}
+        <ul class="file-list">
+            {% for file in files %}
+            <li>
+                <div style="display: flex; flex-direction: column;">
+                    <strong><i class="fas fa-file-archive"></i> {{ file.original_name or file.filename }}</strong>
+                    <small style="color: #888;">
+                        From: {{ file.owner }} | {{ file.timestamp }}
+                    </small>
+                </div>
+                <div class="file-actions">
+                    <a href="{{ url_for('download_file', filename=file.filename) }}" class="btn btn-sm btn-outline"><i
+                            class="fas fa-download"></i> Encrypted</a>
+                    <a href="{{ url_for('decrypt_file', filename=file.filename) }}" class="btn btn-sm btn-success"><i
+                            class="fas fa-unlock"></i> Decrypt</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-folder-open"></i>
+            <p>No files uploaded yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div style="margin-top:20px;text-align:center;">
+    <a href="{{ url_for('user_sandbox', dept_name=dept_name) }}" class="btn btn-outline"><i
+            class="fas fa-arrow-left"></i> Back to Sandbox</a>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Submit Complaint{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 800px; margin-top: 30px;">
+    <div class="block-card">
+        <h2><i class="fas fa-file-signature"></i> Submit a Complaint</h2>
+        <p style="color:#666;margin-bottom:20px;">Voice your grievance to the relevant department</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label><i class="fas fa-heading"></i> Complaint Title</label>
+                <input type="text" name="title" required placeholder="Brief title of your complaint">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-building"></i> Department</label>
+                    <select name="department" required>
+                        <option value="">-- Select Department --</option>
+                        {% for dept in departments %}
+                        <option value="{{ dept }}">{{ dept }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-exclamation-circle"></i> Priority</label>
+                    <select name="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-align-left"></i> Detailed Description</label>
+                <textarea name="description" rows="6" required
+                    placeholder="Provide all relevant details of your complaint..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-paperclip"></i> Upload Evidence (Image/PDF)</label>
+                <input type="file" name="evidence" accept="image/*,.pdf" style="padding: 10px; background: #f8f9fa;">
+                <small style="color:#999;">Supported formats: JPG, PNG, PDF. Max size: 5MB</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:20px;">
+                <i class="fas fa-paper-plane"></i> Submit Complaint
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 0;
+    }
+
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-top: 5px;
+    }
+</style>
+{% endblock %}

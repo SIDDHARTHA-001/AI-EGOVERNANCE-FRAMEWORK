@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}{{ dept_name }} Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-tachometer-alt"></i> {{ dept_name }} Department</h1>
+    <p>Department Management Dashboard</p>
+</div>
+
+<div class="dept-nav">
+    <a href="{{ url_for('dept_dashboard', dept_name=dept_name) }}" class="active"><i class="fas fa-tachometer-alt"></i>
+        Dashboard</a>
+    <a href="{{ url_for('dept_vault', dept_name=dept_name) }}"><i class="fas fa-lock"></i> Secure Vault</a>
+    <a href="{{ url_for('dept_verification', dept_name=dept_name) }}"><i class="fas fa-check-circle"></i>
+        Verification</a>
+    <a href="{{ url_for('dept_logs', dept_name=dept_name) }}"><i class="fas fa-list"></i> Logs</a>
+    <a href="{{ url_for('dept_analytics', dept_name=dept_name) }}"><i class="fas fa-chart-bar"></i> Analytics</a>
+    <a href="{{ url_for('dept_user_requests', dept_name=dept_name) }}"><i class="fas fa-inbox"></i> User Requests</a>
+    <a href="{{ url_for('dept_complaints', dept_name=dept_name) }}"><i class="fas fa-clipboard-list"></i> Complaints</a>
+    <a href="{{ url_for('dept_key_management', dept_name=dept_name) }}"><i class="fas fa-key"></i> Key Management</a>
+    <a href="{{ url_for('dept_profile', dept_name=dept_name) }}"><i class="fas fa-id-card"></i> Profile</a>
+    <a href="{{ url_for('dept_resources', dept_name=dept_name) }}"><i class="fas fa-boxes"></i> Resources</a>
+    <a href="{{ url_for('dept_reports', dept_name=dept_name) }}"><i class="fas fa-file-alt"></i> Reports</a>
+</div>
+
+<div class="grid-4">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-value">{{ user_count }}</div>
+        <div class="stat-label">Registered Users</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-inbox"></i></div>
+        <div class="stat-value">{{ req_count }}</div>
+        <div class="stat-label">User Requests</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-clipboard-list"></i></div>
+        <div class="stat-value">{{ comp_count }}</div>
+        <div class="stat-label">Public Complaints</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-file-archive"></i></div>
+        <div class="stat-value">{{ file_count }}</div>
+        <div class="stat-label">Secure Files</div>
+    </div>
+</div>
+
+<div class="block-card" style="margin-top:20px;">
+    <h3><i class="fas fa-info-circle"></i> Department Status</h3>
+    <div class="grid-2" style="margin-top:15px;">
+        <div>
+            <p><strong>Verification:</strong>
+                {% if dept.is_verified %}
+                <span class="badge badge-success"><i class="fas fa-check"></i> Approved</span>
+                {% else %}
+                <span class="badge badge-danger"><i class="fas fa-times"></i> Pending</span>
+                {% endif %}
+            </p>
+            <p style="margin-top:10px;"><strong>Encryption:</strong> <span class="badge badge-info">AES-128
+                    (Fernet)</span></p>
+        </div>
+        <div>
+            <p><strong>Department Head:</strong> {{ dept.profile.head }}</p>
+            <p style="margin-top:10px;"><strong>Contact:</strong> {{ dept.profile.contact }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

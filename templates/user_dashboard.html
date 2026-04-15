@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h2 class="card-title text-primary"><i class="fas fa-columns"></i> User Dashboard</h2>
+                <p class="card-text text-muted">Welcome, <strong>{{ username }}</strong>. Manage your interactions with
+                    government departments.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Quick Actions -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-rocket"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('user_select_dept') }}"
+                        class="btn btn-outline-primary btn-block text-start mb-2">
+                        <i class="fas fa-building me-2"></i> Access Department Services
+                    </a>
+                    <a href="{{ url_for('user_submit_complaint') }}"
+                        class="btn btn-outline-danger btn-block text-start mb-2">
+                        <i class="fas fa-exclamation-circle me-2"></i> File a Complaint
+                    </a>
+                    <a href="{{ url_for('user_my_complaints') }}" class="btn btn-outline-info btn-block text-start">
+                        <i class="fas fa-history me-2"></i> Track Complaints
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats / Overview -->
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-pie"></i> Your Activity Overview</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light">
+                            <h3 class="display-4 text-primary">{{ complaints_count }}</h3>
+                            <span class="text-muted">Complaints Filed</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light">
+                            <h3 class="display-4 text-warning">{{ pending_count }}</h3>
+                            <span class="text-muted">Pending Actions</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 border rounded bg-light">
+                            <h3 class="display-4 text-success">{{ resolved_count }}</h3>
+                            <span class="text-muted">Resolved Issues</span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h6 class="mt-4"><i class="fas fa-bell"></i> Recent Notifications</h6>
+                {% if notifications %}
+                <ul class="list-group list-group-flush">
+                    {% for notif in notifications %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ notif.message }}
+                        <span class="badge bg-secondary rounded-pill">{{ notif.date }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="alert alert-info mt-3 mb-0">
+                    <i class="fas fa-info-circle"></i> No new notifications.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

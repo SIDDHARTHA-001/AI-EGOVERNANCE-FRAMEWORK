@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Select Department{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="fas fa-th"></i> Choose Department</h1>
+    <p>Select a department to enter the Department-Specific Sandbox</p>
+</div>
+
+{% if departments %}
+<div class="grid-5">
+    {% for dept in departments %}
+    <form method="POST" style="display:inline;">
+        <input type="hidden" name="department" value="{{ dept.name }}">
+        <button type="submit" class="sandbox-card" style="border:2px solid #1a1a2e;background:#fff;cursor:pointer;width:100%;">
+            <i class="fas {% if dept.name == 'Education' %}fa-graduation-cap{% elif dept.name == 'Healthcare' %}fa-heartbeat{% elif dept.name == 'Revenue' %}fa-coins{% elif dept.name == 'Transport' %}fa-truck{% elif dept.name == 'Agriculture' %}fa-leaf{% endif %}"></i>
+            <span>{{ dept.name }}</span>
+        </button>
+    </form>
+    {% endfor %}
+</div>
+{% else %}
+<div class="block-card">
+    <div class="empty-state">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>No departments are currently approved. Please check back later.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
